@@ -117,14 +117,14 @@ export class NotificationService {
 
   async getSubscribedPhoneNumbers(): Promise<string[]> {
     const subscriptions = await this.findAllActiveSubscription();
-    const phoneNumbers: string[] = [];
+    const phoneNumbers = new Set<string>();
     if (subscriptions) {
       subscriptions.forEach(sub => {
-        if (sub.phoneNumber1) phoneNumbers.push(sub.phoneNumber1);
-        if (sub.phoneNumber2) phoneNumbers.push(sub.phoneNumber2);
+        if (sub.phoneNumber1) phoneNumbers.add(sub.phoneNumber1);
+        if (sub.phoneNumber2) phoneNumbers.add(sub.phoneNumber2);
       });
     }
-    return phoneNumbers;
+    return [...phoneNumbers];
   }
 
   getErroredPhoneNumber(notification: NotificationEntity): string[] {

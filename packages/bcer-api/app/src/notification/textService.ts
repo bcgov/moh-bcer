@@ -66,7 +66,14 @@ export class TextService {
         formattedResult.success++;
       } else {
         formattedResult.fail++;
-        const reason = (r.reason?.response?.data?.errors || [])[0]?.message || `${r.reason}`;
+        const responseData = r.reason?.response?.data;
+        const firstError = responseData?.errors?.[0];
+        const reason =
+          firstError?.message ||
+          (typeof firstError === 'string' ? firstError : undefined) ||
+          responseData?.message ||
+          (typeof responseData === 'string' ? responseData : undefined) ||
+          `${r.reason}`;
         Logger.error(`Failed to send notification: ${reason}`)
 
         if (r.reason?.config?.data) {
