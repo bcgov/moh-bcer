@@ -72,7 +72,7 @@ export class TextService {
         if (r.reason?.config?.data) {
           const config = JSON.parse(r.reason.config.data);
           formattedResult.errorData.push({
-            recipient: config.phone_number || config.sms?.recipients?.to?.[0],
+            recipient: config.phone_number || config.sms?.recipients?.to?.[0] || config.recipients?.to?.[0],
             message: reason,
           });
         }
