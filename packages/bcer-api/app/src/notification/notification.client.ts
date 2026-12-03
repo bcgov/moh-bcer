@@ -45,10 +45,8 @@ export class BCERNotifyClient {
           params: data.personalisation,
         }
       : {
-          email: {
-            recipients: { to: [data.email_address] },
-            content: { templateId: data.template_id },
-          },
+          recipients: { to: [data.email_address] },
+          content: { templateId: data.template_id },
           params: data.personalisation,
         };
     const options: AxiosRequestConfig = {
