@@ -6,7 +6,7 @@ import { BCERNotifyClient } from './notification.client';
 
 export class TextService {
   private readonly apiEndpoint =
-    process.env.TEXT_API_ENDPOINT || 'https://api.notification.canada.ca';
+    process.env.TEXT_API_ENDPOINT || 'https://test.notify.digital.gov.bc.ca';
   private readonly apiKey = process.env.TEXT_API_KEY;
   private readonly templateId =
     process.env.TEXT_GENERIC_NOTIFICATION_TEMPLATE_ID;
@@ -16,13 +16,6 @@ export class TextService {
 
   constructor() {
     this.messageClient = new BCERNotifyClient(this.apiEndpoint, this.apiKey);
-    
-    if(process.env.TEXT_API_PROXY) {
-      this.messageClient.setProxy({
-        host: process.env.TEXT_API_PROXY,
-        port: parseInt(process.env.TEXT_API_PROXY_PORT || '80', 10),
-      })
-    }
   }
 
   private async send(message: string, phoneNumber: string) {
@@ -77,9 +70,9 @@ export class TextService {
         Logger.error(`Failed to send notification: ${reason}`)
 
         if (r.reason?.config?.data) {
-          let config = JSON.parse(r.reason.config.data);
+          const config = JSON.parse(r.reason.config.data);
           formattedResult.errorData.push({
-            recipient: config.phone_number,
+            recipient: config.phone_number || config.sms?.recipients?.to?.[0],
             message: reason,
           });
         }

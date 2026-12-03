@@ -15,8 +15,9 @@ NestJS API for Vaping Regulation application
 - Keycloak
 
 ## Run
-Requirements: 
-- node v12.18.3
+Requirements:
+- Node.js v24.14.1 or newer
+- npm v10.0.0 or newer
 - Postgresql v11, v12, or v13
 
 **Docker-Compose** (Not functional as of 04-13-2021)

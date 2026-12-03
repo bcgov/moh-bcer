@@ -109,6 +109,10 @@ resource "aws_ecs_task_definition" "bcer_td" {
       environment = [
         { name = "TZ"
         value = var.timezone },
+        { name = "TEXT_API_ENDPOINT"
+        value = var.target_env == "prod" ? "https://notify.digital.gov.bc.ca" : "https://test.notify.digital.gov.bc.ca" },
+        { name = "EMAIL_API_ENDPOINT"
+        value = var.target_env == "prod" ? "https://notify.digital.gov.bc.ca" : "https://test.notify.digital.gov.bc.ca" },
       ]
       #change awslog group
       logConfiguration = {
