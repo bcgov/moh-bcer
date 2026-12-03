@@ -119,11 +119,10 @@ MAP_BOX_ID= <Map box id, required>
 
 ENABLE_TEXT_MESSAGES= <`true` to enable text messaging functionality>
 ENABLE_SUBSCRIPTION= <`true` to enable subscription to text messaging>
-TEXT_API_KEY= <API key for text service, must be provided or application won't start, use any string to prevent app from crushing>
-TEXT_GENERIC_NOTIFICATION_TEMPLATE_ID= <text template id, required>
+TEXT_API_KEY= <API key issued by BC Notify, required>
+TEXT_API_ENDPOINT= <optional BC Notify endpoint; defaults to https://test.notify.digital.gov.bc.ca>
+TEXT_GENERIC_NOTIFICATION_TEMPLATE_ID= <generic SMS template ID, required>
 TEXT_REFERENCE= <text reference, (default: `abc123`)>
-TEXT_API_PROXY= <text api proxy, deployment environments does not have access to text notification service directly, required>
-TEXT_API_PROXY_PORT= <text api proxy port, required>
 # Date Config
 
 SALES_REPORT_END_DATE= <Sales report end in MM-DD format, (default: `01-15`)> 
