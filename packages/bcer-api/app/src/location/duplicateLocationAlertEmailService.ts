@@ -2,7 +2,8 @@ import { Logger } from '@nestjs/common';
 import { BCERNotifyClient } from 'src/notification/notification.client';
 
 export class duplicateLocationAlertEmailService { //sending email to the retailer and the VapingInfo mail box when duplicate locations being created 
-  private readonly apiEndpoint = process.env.EMAIL_API_ENDPOINT || 'https://api.notification.canada.ca';
+  private readonly apiEndpoint =
+    process.env.EMAIL_API_ENDPOINT || 'https://test.notify.digital.gov.bc.ca';
   private readonly apiKey = process.env.TEXT_API_KEY;
   private readonly templateIdRetailer = process.env.EMAIL_NOTIFICATION_TEMPLATE_ID_FOR_DUPLICATE_LOCATION_WARNING_TO_RETAILER;
   private readonly templateIdVapingInfo = process.env.EMAIL_NOTIFICATION_TEMPLATE_ID_FOR_DUPLICATE_LOCATION_WARNING_TO_VAPINGINFO;
@@ -13,13 +14,6 @@ export class duplicateLocationAlertEmailService { //sending email to the retaile
 
   constructor() {
     this.messageClient = new BCERNotifyClient(this.apiEndpoint, this.apiKey);
-    
-    if(process.env.TEXT_API_PROXY) {
-      this.messageClient.setProxy({
-        host: process.env.TEXT_API_PROXY,
-        port: parseInt(process.env.TEXT_API_PROXY_PORT || '80', 10),
-      })
-    }
   }
 
   async sendEmailNotification(dataForContext: any) {

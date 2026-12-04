@@ -15,9 +15,10 @@ NestJS API for Vaping Regulation application
 - Keycloak
 
 ## Run
-Requirements: 
-- node v12.18.3
-- Postgresql v11, v12, or v13
+Requirements:
+- Node.js v24.22.2 or newer
+- npm v10.0.0 or newer
+- PostgreSQL 14.24 (Aurora PostgreSQL 14.24 in cloud)
 
 **Docker-Compose** (Not functional as of 04-13-2021)
 1. Navigate into the `app` directory and run `npm i`.  This only needs to be done when you are first initializing the project, due to a 'chicken-egg-problem' with the docker-volumes: `cd app && npm i`
