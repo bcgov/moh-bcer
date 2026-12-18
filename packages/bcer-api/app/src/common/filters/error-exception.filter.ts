@@ -3,6 +3,7 @@ import {
   BadRequestException,
   Catch,
   ExceptionFilter,
+  ForbiddenException,
   HttpException,
   HttpStatus,
   Inject,
@@ -57,6 +58,16 @@ export class ErrorExceptionFilter implements ExceptionFilter {
           message: 'Authentication failed.',
           details: message,
           status: HttpStatus.UNAUTHORIZED
+        });
+    } else if (exception instanceof ForbiddenException) {
+      response
+        .status(status)
+        .json({
+          id: errorId,
+          type: 'FORBIDDEN',
+          message: 'Access denied.',
+          details: message,
+          status: HttpStatus.FORBIDDEN
         });
     } else {
       const flattenedException =

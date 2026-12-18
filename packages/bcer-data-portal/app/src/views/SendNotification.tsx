@@ -136,7 +136,6 @@ export default function SendNotification() {
       loading: postLoading,
       error: postError,
       data: postData,
-      response: postResponse,
     },
     postMessage,
   ] = useAxiosPost('/data/notification', { manual: true });
@@ -159,6 +158,10 @@ export default function SendNotification() {
     getSubscribers,
   ] = useAxiosGet('/data/notification/subscribers', { manual: false });
 
+  const refreshActivityLog = () => {
+    getActivityLog().catch(() => undefined);
+  };
+
   const submitMessage = async (
     values: { title: string; message: string },
     resetForm: Function
@@ -179,7 +182,7 @@ export default function SendNotification() {
         type: 'error',
       });
     } finally {
-      getActivityLog();
+      refreshActivityLog();
     }
   };
 
@@ -191,12 +194,6 @@ export default function SendNotification() {
       });
     }
   }, [activitiesError]);
-
-  useEffect(() => {
-    if (postResponse) {
-      getActivityLog();
-    }
-  }, [postResponse]);
 
   useEffect(() => {
     if (activityLog?.length) {
@@ -230,8 +227,8 @@ export default function SendNotification() {
   }, [postError]);
 
   useEffect(() => {
-    getActivityLog();
-    const interval = setInterval(getActivityLog, 3 * 60 * 1000);
+    refreshActivityLog();
+    const interval = setInterval(refreshActivityLog, 3 * 60 * 1000);
     return () => clearInterval(interval);
   }, []);
 

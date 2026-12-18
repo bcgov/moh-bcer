@@ -269,7 +269,7 @@ resource "aws_secretsmanager_secret_version" "rds_credentials" {
 {
   "username": "bcer",
   "password": "changeme",
-  "engine": "13.12",
+  "engine": "14.24",
   "host": "${module.aurora_postgresql_v2.cluster_endpoint}",
   "port": ${module.aurora_postgresql_v2.cluster_port},
   "dbClusterIdentifier": "${module.aurora_postgresql_v2.cluster_id}"

@@ -5,7 +5,7 @@ import { UserEntity } from 'src/user/entities/user.entity';
 
 export class EmailService {
   private readonly apiEndpoint =
-    process.env.EMAIL_API_ENDPOINT || 'https://api.notification.canada.ca';
+    process.env.EMAIL_API_ENDPOINT || 'https://test.notify.digital.gov.bc.ca';
   private readonly apiKey = 
     process.env.TEXT_API_KEY;
   private readonly templateId =
@@ -18,13 +18,6 @@ export class EmailService {
 
   constructor() {
     this.messageClient = new BCERNotifyClient(this.apiEndpoint, this.apiKey);
-    
-    if(process.env.TEXT_API_PROXY) {
-      this.messageClient.setProxy({
-        host: process.env.TEXT_API_PROXY,
-        port: parseInt(process.env.TEXT_API_PROXY_PORT || '80', 10),
-      })
-    }
   }
 
   async sendMail(message: string, user: UserEntity, location: LocationEntity) {
